@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+/*
+ * Novotel Warszawa Centrum — Architectural Design System Tokens
+ * Strictly enforces novotel-standards.md Rule 2:
+ *   #090D16 Obsidian Canvas
+ *   #0E4D5C Novotel Teal
+ *   #E87A3E Amber Glow (Burnt Amber)
+ *   #F8FAFC / #94A3B8 Typography
+ * No generic SaaS rainbow gradients.
+ */
+@theme {
+  /* Core Palette */
+  --color-obsidian: #090D16;
+  --color-obsidian-elevated: #0F1624;
+  --color-obsidian-surface: #141D2E;
+  --color-obsidian-border: #1E2B42;
+
+  --color-novotel-teal: #0E4D5C;
+  --color-novotel-teal-light: #166B7F;
+  --color-novotel-teal-deep: #08323D;
+
+  --color-amber-glow: #E87A3E;
+  --color-amber-glow-hover: #F28E56;
+  --color-amber-glow-muted: #A85324;
+
+  --color-ink-primary: #F8FAFC;
+  --color-ink-secondary: #94A3B8;
+  --color-ink-subtle: #64748B;
+
+  /* Glass Surface & Border Tokens */
+  --color-glass-surface: rgba(9, 13, 22, 0.76);
+  --color-glass-surface-strong: rgba(15, 22, 36, 0.88);
+  --color-glass-border: rgba(148, 163, 184, 0.16);
+  --color-glass-border-teal: rgba(14, 77, 92, 0.55);
+  --color-glass-border-amber: rgba(232, 122, 62, 0.48);
+  --color-glass-highlight: rgba(248, 250, 252, 0.08);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Architectural Geometry & Elevation */
+  --radius-architectural: 0.25rem;
+  --radius-panel: 0.5rem;
+  --shadow-panel: 0 20px 50px rgba(4, 7, 13, 0.65);
+  --shadow-amber-glow: 0 0 24px rgba(232, 122, 62, 0.28);
+  --shadow-teal-glow: 0 0 24px rgba(14, 77, 92, 0.35);
+}
+
+:root {
+  color-scheme: dark;
+  --novotel-canvas: #090D16;
+  --novotel-surface: #0F1624;
+  --novotel-border: #1E2B42;
+  --novotel-teal: #0E4D5C;
+  --novotel-amber-glow: #E87A3E;
+  --novotel-ink-primary: #F8FAFC;
+  --novotel-ink-secondary: #94A3B8;
+  --novotel-glass-surface: rgba(9, 13, 22, 0.76);
+  --novotel-glass-border: rgba(148, 163, 184, 0.16);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--novotel-canvas);
+    color: var(--novotel-ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    border-color: var(--novotel-border);
+  }
+}
+
+/* Architectural glass surfaces & hairline borders */
+.surface-glass {
+  background-color: var(--novotel-glass-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--novotel-glass-border);
+}
+
+.architectural-hairline {
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.architectural-hairline-teal {
+  border: 1px solid rgba(14, 77, 92, 0.55);
+}
+
+.architectural-hairline-amber {
+  border: 1px solid rgba(232, 122, 62, 0.48);
+}
+
+/* Subtle obsidian scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090D16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E2B42;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0E4D5C;
+}
+
+/* CesiumJS Viewport & Required Google / Cesium Attribution (Obsidian Glass) */
+.cesium-viewer,
+.cesium-widget,
+.cesium-widget canvas {
+  width: 100%;
+  height: 100%;
+  background-color: #090D16;
+}
+
+.cesium-viewer-bottom {
+  position: absolute !important;
+  left: 16px !important;
+  bottom: 12px !important;
+  right: auto !important;
+  top: auto !important;
+  z-index: 30;
+  display: flex !important;
+  align-items: center;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+
+.cesium-widget-credits {
+  display: inline-flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: var(--radius-architectural);
+  background-color: rgba(9, 13, 22, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  color: #94A3B8;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.3;
+  text-shadow: none;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+}
+
+.cesium-widget-credits .cesium-credit-logoContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cesium-widget-credits .cesium-credit-logoContainer img {
+  height: 15px;
+  width: auto;
+  opacity: 0.92;
+  vertical-align: middle;
+}
+
+.cesium-widget-credits .cesium-credit-textContainer {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  color: #94A3B8;
+}
+
+.cesium-widget-credits a,
+.cesium-widget-credits .cesium-credit-expand-link {
+  color: #94A3B8;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.cesium-widget-credits .cesium-credit-expand-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cesium-widget-credits a:hover,
+.cesium-widget-credits .cesium-credit-expand-link:hover {
+  color: #F8FAFC;
+}
+
+.cesium-credit-lightbox-overlay {
+  z-index: 60 !important;
+  background-color: rgba(9, 13, 22, 0.82) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.cesium-credit-lightbox {
+  background-color: #0F1624 !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  border-radius: var(--radius-panel) !important;
+  box-shadow: var(--shadow-panel) !important;
+  font-family: var(--font-sans) !important;
+}
+
+.cesium-credit-lightbox-title {
+  color: #F8FAFC !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+  font-family: var(--font-display) !important;
+  font-size: 1.25rem !important;
+  letter-spacing: 0.01em;
+}
+
+.cesium-credit-lightbox-close {
+  color: #94A3B8 !important;
+  transition: color 150ms ease;
+}
+
+.cesium-credit-lightbox-close:hover {
+  color: #E87A3E !important;
+}
+
+.cesium-credit-lightbox a {
+  color: #E87A3E !important;
+}
+
+.cesium-credit-lightbox a:hover {
+  color: #F28E56 !important;
+}
